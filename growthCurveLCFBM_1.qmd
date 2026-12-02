@@ -49,6 +49,44 @@ ggplot(gcLCFBM, aes(x = Time, y = averageOpticalDensity)) +
 ```
 
 
+##LCFBM ROUND 2###
+```{r}
+#importing the datasheet from google sheets
+lcfbm2<- read_sheet("https://docs.google.com/spreadsheets/d/18wItyMfOLHeuspG3TpEn-Vggvtma6-Uhra8IwvAfDi0/edit?gid=0#gid=0")
+```
+```{r}
+#new soilAndPlate plus timeIteration column 
+lcfbm2$sapti <- paste0(lcfbm2$soilAndPlate, lcfbm2$timeIteration)
+
+lcfbm2avg <- lcfbm2 %>%
+  mutate(avgOpticalDensity = mean(opticalDensity, na.rm = TRUE), .by = sapti)
+```
+
+
+```{r}
+#practice visualizations 
+ggplot(lcfbm2avg, aes(x = timeIteration, y = avgOpticalDensity, color = soilAndPlate, group =soilAndPlate)) +
+  geom_point(size=1) +
+ geom_line(linewidth = 0.2) +
+  labs(x = "Sample Time Points (8 hour intervals)", y = "Average Optical Density", color = "Bacterial Strain") +
+  scale_color_manual(values = c("tomato", "goldenrod1", "lightblue","plum", "darkolivegreen3", "pink","hotpink2", "darkslategray4", "olivedrab", "orange", "blue", "purple")) +
+  theme_minimal() 
+```
+```{r}
+ggplot(lcfbm2avg, aes(x = Time, y = avgOpticalDensity)) +
+  geom_point(size = 2, aes(color = soilAndPlate)) +
+  geom_line(linewidth = 0.7, aes(color = soilAndPlate)) +
+  scale_color_manual( values = c("o1" = "darkslategray4", "o2" = "darkslategray4", "o3" = "darkslategray4", "o4" = "darkslategray4", "o5" = "darkslategray4", "n2" = "goldenrod1",  "n3" = "goldenrod1",  "n4" = "goldenrod1", "n5" = "goldenrod1", "c1" = "hotpink", "e1" = "darkolivegreen3" )) +
+  facet_wrap(~ soilAndPlate) +
+  labs(title = "Bacterial Growth Over Time",
+    x = "Time (8-hour intervals)",
+    y = "Average Optical Density (OD)") +
+  theme_minimal() +
+  theme(text = element_text(family = "Times New Roman"),
+    strip.text = element_text(size = 10, face = "bold"),
+    axis.text = element_text(size = 9),
+    plot.title = element_text(size = 14, face = "bold"))
+```
 
 
 
